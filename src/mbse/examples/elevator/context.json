@@ -1,0 +1,76 @@
+{
+  "schema_version": "mbse-context-model-v0",
+  "document_id": "elevator_context",
+  "enums": [
+    {
+      "id": "direction",
+      "values": ["up", "down"]
+    },
+    {
+      "id": "service_phase",
+      "values": ["pickup", "delivery"]
+    }
+  ],
+  "variables": [
+    {
+      "name": "current_floor",
+      "type": "unsigned",
+      "min": 0,
+      "max": 10,
+      "default_value": 0
+    },
+    {
+      "name": "target_floor",
+      "type": "unsigned",
+      "min": 0,
+      "max": 10,
+      "default_value": 0
+    },
+    {
+      "name": "pickup_floor",
+      "type": "unsigned",
+      "min": 0,
+      "max": 10,
+      "default_value": 0
+    },
+    {
+      "name": "destination_floor",
+      "type": "unsigned",
+      "min": 0,
+      "max": 10,
+      "default_value": 0
+    },
+    {
+      "name": "direction",
+      "type": "enum",
+      "enum_id": "direction",
+      "default_value": "up"
+    },
+    {
+      "name": "service_phase",
+      "type": "enum",
+      "enum_id": "service_phase",
+      "default_value": "pickup"
+    },
+    {
+      "name": "doorway_clear",
+      "type": "bool",
+      "default_value": true
+    },
+    {
+      "name": "doors_open",
+      "type": "bool",
+      "default_value": false
+    },
+    {
+      "name": "emergency_active",
+      "type": "bool",
+      "default_value": false
+    },
+    {
+      "name": "result",
+      "type": "bool",
+      "default_value": false
+    }
+  ]
+}

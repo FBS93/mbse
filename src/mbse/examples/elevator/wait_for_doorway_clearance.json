@@ -1,0 +1,28 @@
+{
+  "schema_version": "mbse-activity-model-v0",
+  "document_id": "wait_for_doorway_clearance",
+  "initial": {
+    "target_id": "evaluate_doorway"
+  },
+  "actions": [
+    {
+      "id": "evaluate_doorway",
+      "label": "Evaluate doorway",
+      "executable": {
+        "kind": "action_language",
+        "module": "mbse.examples.elevator.executables",
+        "name": "isDoorwayClear"
+      },
+      "transition": {
+        "target_id": "doorway_checked"
+      }
+    }
+  ],
+  "decisions": [],
+  "finals": [
+    {
+      "id": "doorway_checked",
+      "label": "Doorway checked"
+    }
+  ]
+}

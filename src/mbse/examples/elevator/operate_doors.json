@@ -1,0 +1,59 @@
+{
+  "schema_version": "mbse-activity-model-v0",
+  "document_id": "operate_doors",
+  "initial": {
+    "target_id": "doorway_is_clear"
+  },
+  "actions": [
+    {
+      "id": "open_doors",
+      "label": "Open doors",
+      "executable": {
+        "kind": "action_language",
+        "module": "mbse.examples.elevator.executables",
+        "name": "openDoors"
+      },
+      "transition": {
+        "target_id": "close_doors"
+      }
+    },
+    {
+      "id": "close_doors",
+      "label": "Close doors",
+      "executable": {
+        "kind": "action_language",
+        "module": "mbse.examples.elevator.executables",
+        "name": "closeDoors"
+      },
+      "transition": {
+        "target_id": "doors_closed"
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "id": "doorway_is_clear",
+      "label": "Doorway is clear",
+      "condition": {
+        "kind": "model",
+        "model_id": "wait_for_doorway_clearance"
+      },
+      "true_transition": {
+        "target_id": "open_doors"
+      },
+      "false_transition": {
+        "target_id": "doors_blocked"
+      }
+    }
+  ],
+  "finals": [
+    {
+      "id": "doors_closed",
+      "label": "Doors closed"
+    },
+    {
+      "id": "doors_blocked",
+      "label": "Doors blocked"
+    }
+  ]
+}

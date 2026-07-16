@@ -1,0 +1,47 @@
+{
+  "schema_version": "mbse-activity-model-v0",
+  "document_id": "travel_to_target",
+  "initial": {
+    "target_id": "car_is_clear"
+  },
+  "actions": [
+    {
+      "id": "move_to_target_floor",
+      "label": "Move to target floor",
+      "executable": {
+        "kind": "action_language",
+        "module": "mbse.examples.elevator.executables",
+        "name": "moveToTargetFloor"
+      },
+      "transition": {
+        "target_id": "arrived"
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "id": "car_is_clear",
+      "label": "Car is clear to move",
+      "condition": {
+        "kind": "model",
+        "model_id": "check_car_clearance"
+      },
+      "true_transition": {
+        "target_id": "move_to_target_floor"
+      },
+      "false_transition": {
+        "target_id": "movement_blocked"
+      }
+    }
+  ],
+  "finals": [
+    {
+      "id": "arrived",
+      "label": "Arrived"
+    },
+    {
+      "id": "movement_blocked",
+      "label": "Movement blocked"
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MBSE Viewer</title>
+    <link rel="stylesheet" href="/viewer.css" />
+  </head>
+  <body class="workbench-page" id="workbench-page">
+    <main class="layout" id="layout">
+      <aside class="panel sidebar">
+        <section class="sidebar-section">
+          <details class="sidebar-details" open>
+            <summary>View</summary>
+            <form id="view-mode-form">
+              <div class="inline-control-row">
+                <label class="inline-control-label" for="model-select">Model</label>
+                <select id="model-select" name="model_id"></select>
+              </div>
+              <div class="inline-control-row">
+                <label class="inline-control-label" for="view-mode-select">HSM mode</label>
+                <select id="view-mode-select" name="view_mode">
+                  <option value="normal">Normal</option>
+                  <option value="state">Focus current state</option>
+                  <option value="trace">Focus last trace</option>
+                </select>
+              </div>
+              <label class="view-toggle-row" for="auto-center-checkbox">
+                <input id="auto-center-checkbox" name="auto_center" type="checkbox" checked />
+                <span>Auto-center active element</span>
+              </label>
+              <button id="reset-view-button" type="button">Reset view</button>
+            </form>
+          </details>
+        </section>
+
+        <section class="sidebar-section">
+          <details class="sidebar-details" open>
+            <summary>Events</summary>
+            <form id="event-form">
+              <div class="inline-control-row">
+                <label class="inline-control-label" for="event-select">Event</label>
+                <select id="event-select" name="event_id"></select>
+              </div>
+              <div id="event-parameter-list"></div>
+              <button type="submit">Send event</button>
+            </form>
+          </details>
+        </section>
+
+        <section class="sidebar-section">
+          <details class="sidebar-details" open>
+            <summary>Variables</summary>
+            <div id="variable-list"></div>
+          </details>
+        </section>
+
+        <section class="sidebar-section">
+          <details class="sidebar-details" open>
+            <summary>Debug Info</summary>
+            <div class="debugger-sidebar-box">
+              <div class="debugger-current-state" id="debugger-current-state"></div>
+              <div class="debugger-current-event" id="debugger-current-event"></div>
+              <div class="debugger-queue" id="debugger-queue"></div>
+              <div class="debugger-breakpoints" id="debugger-breakpoints"></div>
+            </div>
+          </details>
+        </section>
+
+        <section class="sidebar-section">
+          <details class="sidebar-details">
+            <summary>Executed Events</summary>
+            <div class="trace-box" id="event-history-box"></div>
+          </details>
+        </section>
+
+        <section class="sidebar-section">
+          <details class="sidebar-details">
+            <summary>Execution Log</summary>
+            <div class="trace-box" id="trace-box"></div>
+          </details>
+        </section>
+      </aside>
+
+      <div id="layout-splitter" class="layout-splitter" aria-hidden="true"></div>
+
+      <section class="panel diagram-panel">
+        <section class="debug-toolbar" aria-label="Debugger controls">
+          <button
+            id="debugger-reset-button"
+            class="debug-toolbar-button debug-toolbar-button-reset"
+            type="button"
+            title="Reset runtime"
+            aria-label="Reset runtime"
+          >
+            <img class="debug-toolbar-icon" src="/assets/debugger-reset.svg" alt="" aria-hidden="true" />
+          </button>
+          <button
+            id="debugger-play-button"
+            class="debug-toolbar-button debug-toolbar-button-play"
+            type="button"
+            title="Play"
+            aria-label="Play"
+          >
+            <img class="debug-toolbar-icon" src="/assets/debugger-play.svg" alt="" aria-hidden="true" />
+          </button>
+          <button
+            id="debugger-pause-button"
+            class="debug-toolbar-button debug-toolbar-button-pause"
+            type="button"
+            title="Pause"
+            aria-label="Pause"
+          >
+            <img class="debug-toolbar-icon" src="/assets/debugger-pause.svg" alt="" aria-hidden="true" />
+          </button>
+          <button
+            id="debugger-step-into-button"
+            class="debug-toolbar-button debug-toolbar-button-step"
+            type="button"
+            title="Step into"
+            aria-label="Step into"
+          >
+            <img class="debug-toolbar-icon" src="/assets/debugger-step-into.svg" alt="" aria-hidden="true" />
+          </button>
+          <button
+            id="debugger-step-over-button"
+            class="debug-toolbar-button debug-toolbar-button-step"
+            type="button"
+            title="Step over"
+            aria-label="Step over"
+          >
+            <img class="debug-toolbar-icon" src="/assets/debugger-step.svg" alt="" aria-hidden="true" />
+          </button>
+          <button
+            id="debugger-step-out-button"
+            class="debug-toolbar-button debug-toolbar-button-step"
+            type="button"
+            title="Step out"
+            aria-label="Step out"
+          >
+            <img class="debug-toolbar-icon" src="/assets/debugger-step-out.svg" alt="" aria-hidden="true" />
+          </button>
+        </section>
+        <div id="svg-viewport">
+          <div id="svg-stage">
+            <div id="svg-root"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/viewer.js"></script>
+  </body>
+</html>

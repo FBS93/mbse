@@ -1,0 +1,28 @@
+{
+  "schema_version": "mbse-activity-model-v0",
+  "document_id": "check_car_clearance",
+  "initial": {
+    "target_id": "evaluate_emergency"
+  },
+  "actions": [
+    {
+      "id": "evaluate_emergency",
+      "label": "Evaluate emergency state",
+      "executable": {
+        "kind": "action_language",
+        "module": "mbse.examples.elevator.executables",
+        "name": "isCarClear"
+      },
+      "transition": {
+        "target_id": "clearance_checked"
+      }
+    }
+  ],
+  "decisions": [],
+  "finals": [
+    {
+      "id": "clearance_checked",
+      "label": "Clearance checked"
+    }
+  ]
+}

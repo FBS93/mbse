@@ -1,0 +1,27 @@
+{
+  "workbench.tree.indent": 16,
+  "workbench.tree.expandMode": "doubleClick",
+  "editor.autoIndent": "full",
+  "editor.insertSpaces": true,
+  "editor.tabSize": 2,
+  "editor.detectIndentation": false,
+  "git.autofetch": true,
+  "debug.showInStatusBar": "always",
+  "VsCodeTaskButtons.tasks": [
+    {
+      "label": "🌐 OpenCode web GUI",
+      "task": "run_opencode_web_gui"
+    },
+    {
+      "label": "▶️ Open elevator example",
+      "task": "open_example_model"
+    },
+    {
+      "label": "✅ Run CI",
+      "task": "run_ci"
+    }
+  ],
+  "files.associations": {
+    "*.py": "python"
+  }
+}

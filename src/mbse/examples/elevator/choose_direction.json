@@ -1,0 +1,56 @@
+{
+  "schema_version": "mbse-activity-model-v0",
+  "document_id": "choose_direction",
+  "initial": {
+    "target_id": "target_is_above"
+  },
+  "actions": [
+    {
+      "id": "set_direction_up",
+      "label": "Set direction up",
+      "executable": {
+        "kind": "action_language",
+        "module": "mbse.examples.elevator.executables",
+        "name": "setDirectionUp"
+      },
+      "transition": {
+        "target_id": "direction_selected"
+      }
+    },
+    {
+      "id": "set_direction_down",
+      "label": "Set direction down",
+      "executable": {
+        "kind": "action_language",
+        "module": "mbse.examples.elevator.executables",
+        "name": "setDirectionDown"
+      },
+      "transition": {
+        "target_id": "direction_selected"
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "id": "target_is_above",
+      "label": "Target is above current floor",
+      "condition": {
+        "kind": "action_language",
+        "module": "mbse.examples.elevator.executables",
+        "name": "targetIsAboveCurrent"
+      },
+      "true_transition": {
+        "target_id": "set_direction_up"
+      },
+      "false_transition": {
+        "target_id": "set_direction_down"
+      }
+    }
+  ],
+  "finals": [
+    {
+      "id": "direction_selected",
+      "label": "Direction selected"
+    }
+  ]
+}

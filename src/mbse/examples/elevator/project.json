@@ -1,0 +1,6 @@
+{
+  "schema_version": "mbse-project-model-v0",
+  "document_id": "elevator_project",
+  "project_root": ".",
+  "entrypoint": "elevator_hsm"
+}

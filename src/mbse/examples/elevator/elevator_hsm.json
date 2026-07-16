@@ -1,0 +1,294 @@
+{
+  "schema_version": "mbse-hsm-model-v0",
+  "document_id": "elevator_hsm",
+  "events": [
+    {
+      "id": "request_elevator",
+      "label": "Request elevator",
+      "parameters": [
+        {
+          "name": "floor",
+          "type": "unsigned",
+          "min": 0,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "id": "select_destination",
+      "label": "Select destination",
+      "parameters": [
+        {
+          "name": "floor",
+          "type": "unsigned",
+          "min": 0,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "id": "trip_ready",
+      "label": "Trip ready"
+    },
+    {
+      "id": "arrived",
+      "label": "Arrived"
+    },
+    {
+      "id": "doors_ready",
+      "label": "Doors ready"
+    },
+    {
+      "id": "doorway_blocked",
+      "label": "Doorway blocked"
+    },
+    {
+      "id": "emergency_stop",
+      "label": "Emergency stop"
+    },
+    {
+      "id": "reset",
+      "label": "Reset"
+    }
+  ],
+  "initial_transition": {
+    "target_id": "operational"
+  },
+  "states": [
+    {
+      "id": "operational",
+      "label": "Operational",
+      "initial_transition": {
+        "target_id": "idle"
+      },
+      "external_transitions": [
+        {
+          "event_id": "emergency_stop",
+          "target_id": "emergency",
+          "activities": [
+            {
+              "kind": "action_language",
+              "module": "mbse.examples.elevator.executables",
+              "name": "activateEmergency"
+            }
+          ]
+        }
+      ],
+      "states": [
+        {
+          "id": "idle",
+          "label": "Idle",
+          "external_transitions": [
+            {
+              "event_id": "request_elevator",
+              "guard_condition": {
+                "guard_activity": {
+                  "kind": "action_language",
+                  "module": "mbse.examples.elevator.executables",
+                  "name": "requestedFloorIsCurrent"
+                },
+                "true_branch": {
+                  "target_id": "doors",
+                  "activities": [
+                    {
+                      "kind": "action_language",
+                      "module": "mbse.examples.elevator.executables",
+                      "name": "capturePickupFloor"
+                    },
+                    {
+                      "kind": "action_language",
+                      "module": "mbse.examples.elevator.executables",
+                      "name": "setPickupPhase"
+                    }
+                  ]
+                },
+                "false_branch": {
+                  "target_id": "servicing",
+                  "activities": [
+                    {
+                      "kind": "action_language",
+                      "module": "mbse.examples.elevator.executables",
+                      "name": "capturePickupFloor"
+                    },
+                    {
+                      "kind": "action_language",
+                      "module": "mbse.examples.elevator.executables",
+                      "name": "setPickupPhase"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "servicing",
+          "label": "Service trip",
+          "initial_transition": {
+            "target_id": "planning"
+          },
+          "states": [
+            {
+              "id": "planning",
+              "label": "Planning trip",
+              "hooks": {
+                "on_entry": [
+                  {
+                    "kind": "model",
+                    "model_id": "plan_trip"
+                  },
+                  {
+                    "kind": "action_language",
+                    "module": "mbse.examples.elevator.executables",
+                    "name": "queueTripReady"
+                  }
+                ]
+              },
+              "external_transitions": [
+                {
+                  "event_id": "trip_ready",
+                  "target_id": "travelling"
+                }
+              ]
+            },
+            {
+              "id": "travelling",
+              "label": "Travelling",
+              "hooks": {
+                "on_entry": [
+                  {
+                    "kind": "model",
+                    "model_id": "travel_to_target"
+                  },
+                  {
+                    "kind": "action_language",
+                    "module": "mbse.examples.elevator.executables",
+                    "name": "queueArrival"
+                  }
+                ]
+              },
+              "external_transitions": [
+                {
+                  "event_id": "arrived",
+                  "target_id": "doors"
+                }
+              ]
+            },
+            {
+              "id": "doors",
+              "label": "Door cycle",
+              "hooks": {
+                "on_entry": [
+                  {
+                    "kind": "model",
+                    "model_id": "operate_doors"
+                  },
+                  {
+                    "kind": "action_language",
+                    "module": "mbse.examples.elevator.executables",
+                    "name": "queueDoorResult"
+                  }
+                ]
+              },
+              "external_transitions": [
+                {
+                  "event_id": "doors_ready",
+                  "guard_condition": {
+                    "guard_activity": {
+                      "kind": "action_language",
+                      "module": "mbse.examples.elevator.executables",
+                      "name": "isPickupPhase"
+                    },
+                    "true_branch": {
+                      "target_id": "awaiting_destination"
+                    },
+                    "false_branch": {
+                      "target_id": "idle"
+                    }
+                  }
+                },
+                {
+                  "event_id": "doorway_blocked",
+                  "target_id": "blocked"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "awaiting_destination",
+          "label": "Awaiting destination",
+          "external_transitions": [
+            {
+              "event_id": "select_destination",
+              "guard_condition": {
+                "guard_activity": {
+                  "kind": "action_language",
+                  "module": "mbse.examples.elevator.executables",
+                  "name": "requestedFloorIsCurrent"
+                },
+                "true_branch": {
+                  "target_id": "awaiting_destination",
+                  "activities": [
+                    {
+                      "kind": "action_language",
+                      "module": "mbse.examples.elevator.executables",
+                      "name": "captureDestinationFloor"
+                    },
+                    {
+                      "kind": "action_language",
+                      "module": "mbse.examples.elevator.executables",
+                      "name": "setDeliveryPhase"
+                    }
+                  ]
+                },
+                "false_branch": {
+                  "target_id": "servicing",
+                  "activities": [
+                    {
+                      "kind": "action_language",
+                      "module": "mbse.examples.elevator.executables",
+                      "name": "captureDestinationFloor"
+                    },
+                    {
+                      "kind": "action_language",
+                      "module": "mbse.examples.elevator.executables",
+                      "name": "setDeliveryPhase"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "blocked",
+          "label": "Doorway blocked",
+          "external_transitions": [
+            {
+              "event_id": "reset",
+              "target_id": "idle"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "emergency",
+      "label": "Emergency stop",
+      "external_transitions": [
+        {
+          "event_id": "reset",
+          "target_id": "idle",
+          "activities": [
+            {
+              "kind": "action_language",
+              "module": "mbse.examples.elevator.executables",
+              "name": "clearEmergency"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

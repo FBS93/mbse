@@ -1,0 +1,27 @@
+{
+  "schema_version": "mbse-activity-model-v0",
+  "document_id": "plan_trip",
+  "initial": {
+    "target_id": "choose_direction"
+  },
+  "actions": [
+    {
+      "id": "choose_direction",
+      "label": "Choose direction",
+      "executable": {
+        "kind": "model",
+        "model_id": "choose_direction"
+      },
+      "transition": {
+        "target_id": "trip_planned"
+      }
+    }
+  ],
+  "decisions": [],
+  "finals": [
+    {
+      "id": "trip_planned",
+      "label": "Trip planned"
+    }
+  ]
+}
